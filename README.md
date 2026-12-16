@@ -11,6 +11,10 @@ I printed the Scarecrow toolhead parts in **ASA-CF**, following Scarecrow’s pr
 
 The Dreadnaught is known for producing impressive input-shaper graphs. In my StealthBurner work, I’ve seen heavy heads produce cleaner graphs after moving their COM closer to the carriage. **Can a lighter head tolerate a larger COM offset, and how much does that offset matter as the head gets heavier?**
 
+The reason for the above question is people want accessories, multi-color printing which in return adds more parts and weight to the toolhead ecosystem. 
+
+Personally I live in the land of current denial : have your cake and eat it too
+
 ## Theory
 
 During acceleration, an offset center of mass creates torque about the carriage reference point.
