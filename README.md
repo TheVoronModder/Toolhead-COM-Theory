@@ -43,10 +43,7 @@ I also want to see how closely Klipper’s graphs match the print. Sensor placem
 4. **Check it in a print.** Run the same ringing tower for all four setups at **5 mm/s SCV** with pressure advance off. Record where ringing or corner rounding first becomes unacceptable. Then tune pressure advance for the chosen layout and test higher SCV separately.
 
 $$
-\Delta R_{\mathrm{interaction}} =
-\left(R_{\mathrm{heavy,far}} - R_{\mathrm{heavy,near}}\right)
--
-\left(R_{\mathrm{light,far}} - R_{\mathrm{light,near}}\right)
+\Delta R_{\mathrm{interaction}}=\left(R_{\mathrm{heavy,far}} - R_{\mathrm{heavy,near}}\right)-\left(R_{\mathrm{light,far}} - R_{\mathrm{light,near}}\right)
 $$
 
 A positive result larger than the variation between repeat sweeps supports the hypothesis that the same COM shift strengthens that peak more on the heavy setup. The prints show whether that difference matters at the nozzle.
