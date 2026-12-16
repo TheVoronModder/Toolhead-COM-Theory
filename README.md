@@ -2,8 +2,9 @@
 Theorizing collected data on Klipper Input Shaper and Toolhead Data.
 
 Synopsis
-I’m testing whether a lightweight Bowden toolhead with its center of mass close to the carriage can reduce ringing and raise usable print acceleration on my CoreXY printer. My initial comparison suggests the lightweight Scarecrow toolhead performs well, and my StealthBurner tests suggest that mass placement matters more as the head gets heavier. The Scarecrow CAD estimate is about 57 g with hardware excluded. The next step is to weigh the complete moving assembly and test mass and mass placement separately.
+I printed the Scarecrow toolhead parts in ASA-CF, following Scarecrow’s print recommendations. In Fusion 360, I calculated a total printed-part mass of 56.986 g, or about 57 g. That figure covers the printed parts of the toolhead only. The extruder, hotend, fasteners, and other hardware are excluded.
 
+I built a Fusion 360 calculator for tracking toolhead mass and center of mass. For this baseline, I’m reporting printed-part mass only. Center of mass is a separate measurement for the next stage of the study. My Fusion 360 COM calculator
 I’ll compare the X and Y resonance plots, then verify any improvement with a ringing test print. I’ll track square_corner_velocity (SCV) and pressure advance (PA) separately so I can see whether better motion comes with an extrusion tradeoff.
 Theory
 Mass changes the force required to move the head. Mass placement changes how strongly that force tries to twist the carriage. For a given acceleration, the torque from an offset center of mass scales with mass × acceleration × perpendicular offset. That could explain why changing mass placement seems to make a bigger difference on a heavier head.
