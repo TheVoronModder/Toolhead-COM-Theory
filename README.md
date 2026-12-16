@@ -1,20 +1,37 @@
 # Toolhead-COM-Theory
 Theorizing collected data on Klipper Input Shaper and Toolhead Data.
 
+Does Center of Mass Matter More on a Heavy Toolhead?
 Synopsis
-I printed the Scarecrow toolhead parts in ASA-CF, following Scarecrow’s print recommendations. In Fusion 360, I calculated a total printed-part mass of 56.986 g, or about 57 g. That figure covers the printed parts of the toolhead only. The extruder, hotend, fasteners, and other hardware are excluded.
+How much does center of mass affect ringing on a heavy toolhead? Does moving it make as much difference on a lightweight head? I built a Fusion 360 calculator to track toolhead mass and center of mass (COM) so I could test those questions. Density Mass Calculator
 
-I built a Fusion 360 calculator for tracking toolhead mass and center of mass. For this baseline, I’m reporting printed-part mass only. Center of mass is a separate measurement for the next stage of the study. My Fusion 360 COM calculator
-I’ll compare the X and Y resonance plots, then verify any improvement with a ringing test print. I’ll track square_corner_velocity (SCV) and pressure advance (PA) separately so I can see whether better motion comes with an extrusion tradeoff.
+I printed the Scarecrow toolhead parts in ASA-CF, following Scarecrow’s print recommendations. Fusion 360 calculated 56.986 g, or about 57 g, for the printed parts alone. I calculated COM separately using the Fusion assembly with the Sherpa Mini, LDO pancake motor, and CHC XL hotend included. In that model, the COM sits farther from the center of the MGN carriage mounting face than I expected.
+
+Here’s what makes the comparison interesting. The Dreadnaught is known for producing impressive input-shaper graphs, and in my StealthBurner work I’ve seen heavy heads produce cleaner graphs after moving their COM closer to the carriage. Can a lighter head tolerate a larger COM offset, and how much does that offset matter as the head gets heavier?
 Theory
-Mass changes the force required to move the head. Mass placement changes how strongly that force tries to twist the carriage. For a given acceleration, the torque from an offset center of mass scales with mass × acceleration × perpendicular offset. That could explain why changing mass placement seems to make a bigger difference on a heavier head.
+An accelerating toolhead can put torque on its mount. The relationship I’m testing starts with:
+\[
+\tau = m\,a\,d_\perp
+\]
+Here, \(m\) is the complete moving toolhead mass, \(a\) is the acceleration, and \(d_\perp\) is the perpendicular distance from the carriage reference point to the line of acceleration through the COM. I’m using the center of the MGN carriage mounting face as a consistent reference and checking the offset for X and Y separately.
 
-I expect the light Bowden head to help most if the current limiting peak comes from the head or carriage rocking. If the peak comes mainly from the beam, belts, or gantry, removing toolhead mass may have a smaller effect. X and Y may respond differently because Y moves the whole X gantry.
+At the same acceleration, moving the COM outward by \(\Delta d_\perp\) changes that torque by:
+\[
+\Delta\tau = m\,a\,\Delta d_\perp
+\]
+For example, at 10,000 mm/s², a 10 mm increase in offset adds 0.010 N·m to a 100 g head and 0.020 N·m to a 200 g head. My hypothesis is that the extra torque excites a toolhead or carriage resonance more strongly, making the heavier head more sensitive to the same COM shift.
 
-For the raised-hotend layout, I want to measure both how high the hotend sits and how far forward it sticks out. Tucking the heater block beside the beam may shorten one lever arm while adding to another. I also expect Bowden to need its own PA tune. A cleaner resonance plot can coexist with worse extrusion at corners if the filament path needs more compensation than the extruder can deliver at the chosen acceleration.
-Test route
-1. Establish the baseline. Weigh the complete moving assemblies with the hotend, fans, board, fasteners, and mounts installed. Record the estimated center-of-mass offsets from the carriage mount. Run three X and Y resonance sweeps per setup with the same accelerometer location relative to the carriage, test position, settings, and fan state. Keep hose and cable routing consistent within each setup and record any differences between heads.
-2. Separate mass from mass placement. Run the same Bowden head in three states: bare, with ballast tucked close to the carriage, and with that same ballast moved farther forward. Keep the bracket and fasteners installed for all three states. Bare versus tucked ballast shows the effect of adding mass near the mount. Tucked versus forward shows the effect of moving that mass outward, which changes both leverage and rotational inertia.
-3. Compare the plots before changing settings. For each axis, record the main peak frequencies and amplitudes, the selected shaper, its smoothing score, and Klipper’s suggested acceleration. If a peak changes by about as much as it varies between repeat runs, call the result inconclusive. Treat Klipper’s suggested acceleration as a smoothing estimate and verify it in print. Klipper resonance measurement guide
-4. Verify acceleration, then tune PA and SCV. Print the same ringing tower for each head with PA off and SCV at 5 mm/s. Record where ringing or corner rounding first becomes unacceptable. Then tune PA for each extrusion setup using the same filament, nozzle, temperature, and flow. Check for extruder skipping at the intended print acceleration. If I want to test higher SCV, I’ll change it last with acceleration and PA held fixed. Klipper resonance tuning · Klipper pressure advance
-The result I’m looking for: If a peak gets stronger when I move the same weight forward, mass placement matters on this mount. If adding the weight changes the plot but moving it barely does, total mass is the better target for the next CAD revision. The winning layout is whichever prints cleanly at a higher acceleration with PA tuned.
+The other question is how closely Klipper’s graphs match the print. Sensor placement and mounting can change the measured response, so I’ll keep those fixed and compare three things: the measured resonance peak, Klipper’s shaper recommendation, and the ringing I can see on the printed part.
+Test Route
+1. Set the baseline. Weigh the complete moving head and record its modeled COM relative to the carriage face. Run three X and Y sweeps with the same accelerometer mount, test position, and hose routing.
+2. Test four configurations. Use movable ballast to test a light and a heavy setup, each with COM near the carriage and farther out. Within each mass level, move the same ballast to shift COM. Verify in Fusion that the change in COM offset is the same for both mass levels.
+3. Measure how much the COM shift changes ringing. For each axis, track the height \(R\) of the same resonance peak across the four setups. Compare how much the peak changes when the COM moves outward:
+   \[
+   \text{Interaction} =
+   (R_{\text{heavy, far}} - R_{\text{heavy, near}})
+   -
+   (R_{\text{light, far}} - R_{\text{light, near}})
+   \]
+   A positive result larger than the variation between repeat sweeps supports the hypothesis. It means the same COM shift increased that peak more on the heavy setup.
+4. Check it in a print. Run the same ringing tower for all four setups at 5 mm/s SCV with pressure advance off. Record where ringing or corner rounding first becomes unacceptable. Then tune pressure advance for the chosen layout and test higher SCV separately.
+The torque equation explains why mass and offset can work together. The sweeps show whether that relationship appears on this carriage, and the prints show whether it matters at the nozzle.
